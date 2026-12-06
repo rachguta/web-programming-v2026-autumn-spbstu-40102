@@ -189,8 +189,8 @@ form.addEventListener('submit', (event) => {
     .map((step) => step.trim())
     .filter(Boolean);
 
-  if (!title || ingredients.length === 0 || steps.length === 0) {
-    alert('Заполните название, ингредиенты и шаги рецепта.');
+  if (!title) {
+    alert('Укажите название рецепта.');
     return;
   }
 
