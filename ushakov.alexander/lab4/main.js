@@ -6,7 +6,9 @@ const STORAGE_KEY = 'recipe-book';
 
 function loadRecipes() {
   const savedRecipes = localStorage.getItem(STORAGE_KEY);
-  if (!savedRecipes) return [];
+  if (!savedRecipes) {
+    return [];
+  }
 
   return JSON.parse(savedRecipes).map(
     (recipe) => new Recipe(recipe.title, recipe.ingredients, recipe.steps),
@@ -39,7 +41,7 @@ function createRecipeCard(recipe) {
   title.textContent = recipe.title;
 
   const ingredientsHeading = document.createElement('h3');
-  ingredientsHeading.className = 'card__heading--ingredients';
+  ingredientsHeading.className = 'card-heading-ingredients';
   ingredientsHeading.textContent = `Ингредиенты (${recipe.ingredientCount})`;
 
   const ingredients = document.createElement('ul');
@@ -50,7 +52,7 @@ function createRecipeCard(recipe) {
   });
 
   const stepsHeading = document.createElement('h3');
-  stepsHeading.className = 'card__heading--steps';
+  stepsHeading.className = 'card-heading-steps';
   stepsHeading.textContent = `Шаги (${recipe.stepsCount})`;
 
   const steps = document.createElement('ol');
@@ -61,21 +63,21 @@ function createRecipeCard(recipe) {
   });
 
   const ingredientActions = document.createElement('div');
-  ingredientActions.className = 'card__actions';
+  ingredientActions.className = 'card-actions';
   ingredientActions.append(
     createActionButton('Добавить ингредиент', 'add-ingredient'),
     createActionButton('Удалить ингредиент', 'remove-ingredient'),
   );
 
   const stepActions = document.createElement('div');
-  stepActions.className = 'card__actions';
+  stepActions.className = 'card-actions';
   stepActions.append(
     createActionButton('Добавить шаг', 'add-step'),
     createActionButton('Удалить шаг', 'remove-step'),
   );
 
   const deleteActions = document.createElement('div');
-  deleteActions.className = 'card__actions card__actions--delete';
+  deleteActions.className = 'card-actions card-actions-delete';
   deleteActions.append(createActionButton('Удалить рецепт', 'delete'));
 
   card.append(
@@ -119,12 +121,16 @@ function updateAsync(update) {
 
 recipeList.addEventListener('click', (event) => {
   const btn = event.target.closest('button[data-action]');
-  if (!btn) return;
+  if (!btn) {
+    return;
+  }
 
   const card = btn.closest('[data-testid="entity-card"]');
   const index = [...recipeList.children].indexOf(card);
   const recipe = recipes[index];
-  if (!recipe) return;
+  if (!recipe) {
+    return;
+  }
 
   const action = btn.dataset.action;
 

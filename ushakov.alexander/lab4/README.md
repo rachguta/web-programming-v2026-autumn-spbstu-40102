@@ -17,11 +17,12 @@
 ## Реализация
 
 В model.js реализован класс Recipe и функции работы с коллекцией:
-groupByIngredientsCount, uniqueIngredients, recipesByIngredient,
-groupByStepsCount и recipesNames. Файлы index.html, styles.css и main.js создают
-карточки рецептов, форму добавления рецепта и кнопки управления ингредиентами и
-шагами. После каждого изменения DOM и localStorage обновляются автоматически.
-Все операции добавления и удаления выполняются через Promise и setTimeout.
+groupRecipesByIngredientCount, getUniqueIngredients, findRecipesByIngredient,
+groupRecipesByStepCount и getRecipeNames. Файлы index.html, styles.css и main.js
+создают карточки рецептов, форму добавления рецепта и кнопки управления
+ингредиентами и шагами. После каждого изменения DOM и localStorage обновляются
+автоматически. Все операции добавления и удаления выполняются через Promise и
+setTimeout.
 
 ## Запуск
 

@@ -36,38 +36,46 @@ export class Recipe {
   }
 }
 
-export function groupByIngredientsCount(recipes) {
-  const result = {};
+export function groupRecipesByIngredientCount(recipes) {
+  const result = new Map();
   for (const recipe of recipes) {
     const ingredientsCount = recipe.ingredientCount;
-    if (!result[ingredientsCount]) {
-      result[ingredientsCount] = [];
+    if (!result.has(ingredientsCount)) {
+      result.set(ingredientsCount, []);
     }
-    result[ingredientsCount].push(recipe);
+    result.get(ingredientsCount).push(recipe);
   }
   return result;
 }
 
-export function uniqueIngredients(recipes) {
+export function getUniqueIngredients(recipes) {
   return [...new Set(recipes.flatMap((r) => r.ingredients))];
 }
 
-export function recipesByIngredient(recipes, ingredient) {
+export function findRecipesByIngredient(recipes, ingredient) {
   return recipes.filter((recipe) => recipe.ingredients.includes(ingredient));
 }
 
-export function groupByStepsCount(recipes) {
-  const result = {};
+export function groupRecipesByStepCount(recipes) {
+  const result = new Map();
   for (const recipe of recipes) {
     const stepsCount = recipe.steps.length;
-    if (!result[stepsCount]) {
-      result[stepsCount] = [];
+    if (!result.has(stepsCount)) {
+      result.set(stepsCount, []);
     }
-    result[stepsCount].push(recipe);
+    result.get(stepsCount).push(recipe);
   }
   return result;
 }
 
-export function recipesNames(recipes) {
+export function getRecipeNames(recipes) {
   return recipes.map((recipe) => recipe.title);
 }
+
+export {
+  groupRecipesByIngredientCount as groupByIngredientsCount,
+  getUniqueIngredients as uniqueIngredients,
+  findRecipesByIngredient as recipesByIngredient,
+  groupRecipesByStepCount as groupByStepsCount,
+  getRecipeNames as recipesNames,
+};

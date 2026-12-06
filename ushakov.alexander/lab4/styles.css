@@ -25,7 +25,7 @@ h1 {
   background: #fff;
   padding: 20px;
   border-radius: 20px;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 0 20px rgb(0 0 0 / 0.08);
 }
 
 [data-testid='entity-form'] label {
@@ -61,10 +61,6 @@ h1 {
   cursor: pointer;
 }
 
-[data-testid='entity-form'] button:hover {
-  background: #256428;
-}
-
 [data-testid='entity-list'] {
   display: grid;
   grid-template-columns: 1fr;
@@ -74,10 +70,10 @@ h1 {
 }
 
 .card {
-  background: #ffffff;
+  background: #fff;
   border-radius: 14px;
   padding: 24px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.08);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -87,6 +83,7 @@ h1 {
 .card:hover {
   transform: translateY(-4px);
 }
+
 .card h2 {
   padding-bottom: 9px;
   border-bottom: 3px solid #537655;
@@ -103,11 +100,11 @@ h1 {
   margin-bottom: 4px;
 }
 
-.card__heading--ingredients {
+.card-heading-ingredients {
   color: #707070;
 }
 
-.card__heading--steps {
+.card-heading-steps {
   color: #707070;
 }
 
@@ -118,14 +115,14 @@ h1 {
   line-height: 1.6;
 }
 
-.card__actions {
+.card-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 6px;
 }
 
-.card__actions button {
+.card-actions button {
   padding: 8px 11px;
   border: none;
   border-radius: 7px;
@@ -136,31 +133,37 @@ h1 {
   cursor: pointer;
 }
 
-.card__actions [data-action^='add-'] {
+.card-actions [data-action^='add-'] {
   background: #537655;
 }
-.card__actions [data-action^='add-']:hover {
+
+.card-actions [data-action^='add-']:hover {
   background: #3e5b42;
 }
 
-.card__actions [data-action^='remove-'] {
+.card-actions [data-action^='remove-'] {
   background: #c9342e;
 }
-.card__actions [data-action^='remove-']:hover {
+
+.card-actions [data-action^='remove-']:hover {
   background: #aa2924;
 }
 
-.card__actions--delete {
+.card-actions-delete {
   margin-top: 2px;
   padding-top: 12px;
   border-top: 3px solid #537655;
 }
 
-.card__actions--delete button {
+.card-actions-delete button {
   width: 100%;
   background: #c9342e;
 }
 
-.card__actions--delete button:hover {
+.card-actions-delete button:hover {
   background: #aa2924;
+}
+
+[data-testid='entity-form'] button:hover {
+  background: #256428;
 }
