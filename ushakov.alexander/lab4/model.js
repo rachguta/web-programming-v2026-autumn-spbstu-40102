@@ -68,7 +68,7 @@ export function groupRecipesByStepCount(recipes) {
   return result;
 }
 
-export function getRecipeNames(recipes) {
+export function getRecipeTitles(recipes) {
   return recipes.map((recipe) => recipe.title);
 }
 
@@ -77,5 +77,6 @@ export {
   getUniqueIngredients as uniqueIngredients,
   findRecipesByIngredient as recipesByIngredient,
   groupRecipesByStepCount as groupByStepsCount,
-  getRecipeNames as recipesNames,
+  getRecipeTitles as getRecipeNames,
+  getRecipeTitles as recipesNames,
 };

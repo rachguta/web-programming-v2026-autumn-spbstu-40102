@@ -14,17 +14,32 @@
 
         <label>
           Название:
-          <input type="text" name="title" required />
+          <input
+            type="text"
+            name="title"
+            data-testid="entity-title-input"
+            required
+          />
         </label>
 
         <label>
           Ингредиенты:
-          <textarea name="ingredients" rows="4" required></textarea>
+          <textarea
+            name="ingredients"
+            data-testid="entity-ingredients-input"
+            rows="4"
+            required
+          ></textarea>
         </label>
 
         <label>
           Шаги приготовления:
-          <textarea name="steps" rows="4" required></textarea>
+          <textarea
+            name="steps"
+            data-testid="entity-steps-input"
+            rows="4"
+            required
+          ></textarea>
         </label>
 
         <button type="submit">Добавить рецепт</button>

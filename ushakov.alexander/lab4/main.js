@@ -2,10 +2,13 @@ import {Recipe} from './model.js';
 
 const form = document.querySelector('[data-testid="entity-form"]');
 const recipeList = document.querySelector('[data-testid="entity-list"]');
-const STORAGE_KEY = 'recipe-book';
+const STORAGE_KEY = 'recipes';
+const LEGACY_STORAGE_KEY = 'recipe-book';
 
 function loadRecipes() {
-  const savedRecipes = localStorage.getItem(STORAGE_KEY);
+  const savedRecipes =
+    localStorage.getItem(STORAGE_KEY) ??
+    localStorage.getItem(LEGACY_STORAGE_KEY);
   if (!savedRecipes) {
     return [];
   }
